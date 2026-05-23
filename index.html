@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Đọc Hiểu - Split View</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --bg-color: #f4f6f8;
+            --pane-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --text-color: #333;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden; /* Prevent body scroll, use pane scroll instead */
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            height: 60px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 10;
+            position: relative;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        /* Split View Layout */
+        .split-container {
+            display: flex;
+            height: calc(100vh - 60px); /* Total height minus header */
+            width: 100%;
+        }
+
+        .pane {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        /* Left Pane: Reading Text */
+        .text-pane {
+            background-color: var(--pane-bg);
+            border-right: 2px solid var(--border-color);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Right Pane: Questions */
+        .quiz-pane {
+            background-color: #fafbfc;
+        }
+
+        .exercise-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+        
+        .text-pane .exercise-title:first-child,
+        .quiz-pane .exercise-title:first-child {
+            margin-top: 0;
+        }
+
+        .passage {
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .question-block {
+            background: var(--pane-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f0f4f8;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #27ae60;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #219653;
+        }
+
+        /* Responsive adjustments for Mobile/Tablets */
+        @media (max-width: 850px) {
+            .split-container {
+                flex-direction: column;
+                overflow-y: auto; /* Enable container scroll */
+            }
+            body, html {
+                overflow: auto; 
+            }
+            .pane {
+                height: auto;
+                overflow-y: visible;
+            }
+            .text-pane {
+                border-right: none;
+                border-bottom: 5px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Bài Kiểm Tra Đọc Hiểu Tiếng Anh</h1>
+    </div>
+
+    <div class="split-container">
+        <!-- CỘT TRÁI: ĐOẠN VĂN -->
+        <div class="pane text-pane">
+            <h2 class="exercise-title">EXERCISE 1</h2>
+            <div class="passage">
+                <p>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions from 6 to 12.</p>
+                <p>Successful students often do these following while studying. First, they have an overview before reading. Next, they look for important information and pay greater attention to it (which often needs jumping forward or backward to process information). They also relate important points to one another. Also, they activate and use their prior knowledge. When they realize that their understanding is not good, they do not wait to change strategies. Last, they can monitor understanding and take action to correct or “fix up” mistakes in comprehension.</p>
+                <p>Conversely, students with low academic achievement often demonstrate ineffective study skills. They tend to assume a passive role in learning and rely on others (e.g., teachers, parents) to monitor their studying. For example, low-achieving students often do not monitor their understanding of content; they may not be aware of the purpose of studying; and they show little evidence of looking back, or employing “fix-up” strategies to fix understanding problems. Students who struggle with learning new information seem to be unaware that they must exert effort beyond simply reading the content to understand and remember it. Children with learning disabilities do not plan and judge the quality of their studying. Their studying may be disorganized. Students with learning problems face challenges with personal organization as well. They often have difficulty keeping track of materials and assignments, following directions, and completing work on time.</p>
+                <p>Unlike good students who employ a variety of study skills in a flexible yet purposeful manner, low-achieving students use a restricted range of study skills. They cannot explain why good study strategies are important for learning, and they tend to use the same, often ineffective study approach for all learning tasks, ignoring task content, structure, or difficulty.</p>
+                <p><i>(Source: Adapted from Study Skills: Managing Your Learning — NUI Galway)</i></p>
+            </div>
+
+            <h2 class="exercise-title">EXERCISE 2</h2>
+            <div class="passage">
+                <p>Education is more important today than ever before. It helps people acquire the skills they need for such everyday <b>(1) _______</b> as reading a newspaper or managing their money. It also gives them the specialized training they may need to <b>(2) _______</b> for a job or career. For example, a person must meet certain educational requirements and obtain a license or certificate before he can practice law or medicine. Many fields, like computer operation or police work, require satisfactory completion of special training courses.</p>
+                <p>Education is also important <b>(3) _______</b> it helps people get more out of life. It increases their knowledge and understanding of the world. It helps them acquire the skills that make life more interesting and enjoyable, such as the skills needed to <b>(4) _______</b> a sport, paint a picture, or play a musical <b>(5) _______</b>. Such education becomes increasingly important as people gain more and more leisure time.</p>
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI: CÂU HỎI -->
+        <div class="pane quiz-pane">
+            <h2 class="exercise-title">QUESTIONS: EXERCISE 1</h2>
+            
+            <div class="question-block">
+                <div class="question-text">Question 6: What is the topic of the passage?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q6" value="A"> A. Successful and low-academic achieving students</label>
+                    <label class="option-label"><input type="radio" name="q6" value="B"> B. Successful learners and their learning strategies</label>
+                    <label class="option-label"><input type="radio" name="q6" value="C"> C. Study skills for high school students</label>
+                    <label class="option-label"><input type="radio" name="q6" value="D"> D. Effective and ineffective ways of learning</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 7: The word “prior” in the first paragraph is the closest meaning to ______?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q7" value="A"> A. important</label>
+                    <label class="option-label"><input type="radio" name="q7" value="B"> B. earlier</label>
+                    <label class="option-label"><input type="radio" name="q7" value="C"> C. forward</label>
+                    <label class="option-label"><input type="radio" name="q7" value="D"> D. good</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 8: According to the passage, what can be learned about passive students?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q8" value="A"> A. They depend on other people to organize their learning</label>
+                    <label class="option-label"><input type="radio" name="q8" value="B"> B. They are slow in their studying</label>
+                    <label class="option-label"><input type="radio" name="q8" value="C"> C. They monitor their understanding</label>
+                    <label class="option-label"><input type="radio" name="q8" value="D"> D. They know the purpose of studying</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 9: Which of the followings is NOT an evidence of monitoring studying?</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q9" value="A"> A. Being aware of the purpose of studying</label>
+                    <label class="option-label"><input type="radio" name="q9" value="B"> B. Monitoring their understanding of content</label>
+                    <label class="option-label"><input type="radio" name="q9" value="C"> C. Fixing up mistakes in understanding</label>
+                    <label class="option-label"><input type="radio" name="q9" value="D"> D. Looking at their backs</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 10: According to the passage, to learn new information, low-achieving students do NOT______.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q10" value="A"> A. just understand it</label>
+                    <label class="option-label"><input type="radio" name="q10" value="B"> B. relate it to what they have known</label>
+                    <label class="option-label"><input type="radio" name="q10" value="C"> C. simply remember it</label>
+                    <label class="option-label"><input type="radio" name="q10" value="D"> D. read it</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 11: In compared with low-achieving students, successful students use______.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q11" value="A"> A. aimless study techniques</label>
+                    <label class="option-label"><input type="radio" name="q11" value="B"> B. various study skills</label>
+                    <label class="option-label"><input type="radio" name="q11" value="C"> C. restricted strategies</label>
+                    <label class="option-label"><input type="radio" name="q11" value="D"> D. inflexible study ways</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 12: The underlined pronoun “They” in the last sentence refers to______.</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q12" value="A"> A. study strategies</label>
+                    <label class="option-label"><input type="radio" name="q12" value="B"> B. study skills</label>
+                    <label class="option-label"><input type="radio" name="q12" value="C"> C. low-achieving students</label>
+                    <label class="option-label"><input type="radio" name="q12" value="D"> D. good studiers</label>
+                </div>
+            </div>
+
+            <h2 class="exercise-title">QUESTIONS: EXERCISE 2</h2>
+
+            <div class="question-block">
+                <div class="question-text">Question 1:</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="ex2_q1" value="A"> A. works</label>
+                    <label class="option-label"><input type="radio" name="ex2_q1" value="B"> B. jobs</label>
+                    <label class="option-label"><input type="radio" name="ex2_q1" value="C"> C. actions</label>
+                    <label class="option-label"><input type="radio" name="ex2_q1" value="D"> D. activities</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 2:</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="ex2_q2" value="A"> A. prepare</label>
+                    <label class="option-label"><input type="radio" name="ex2_q2" value="B"> B. create</label>
+                    <label class="option-label"><input type="radio" name="ex2_q2" value="C"> C. make</label>
+                    <label class="option-label"><input type="radio" name="ex2_q2" value="D"> D. affect</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 3:</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="ex2_q3" value="A"> A. therefore</label>
+                    <label class="option-label"><input type="radio" name="ex2_q3" value="B"> B. although</label>
+                    <label class="option-label"><input type="radio" name="ex2_q3" value="C"> C. because</label>
+                    <label class="option-label"><input type="radio" name="ex2_q3" value="D"> D. despite</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 4:</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="ex2_q4" value="A"> A. make out</label>
+                    <label class="option-label"><input type="radio" name="ex2_q4" value="B"> B. come across</label>
+                    <label class="option-label"><input type="radio" name="ex2_q4" value="C"> C. participate in</label>
+                    <label class="option-label"><input type="radio" name="ex2_q4" value="D"> D. set up</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">Question 5:</div>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="ex2_q5" value="A"> A. appliance</label>
+                    <label class="option-label"><input type="radio" name="ex2_q5" value="B"> B. equipment</label>
+                    <label class="option-label"><input type="radio" name="ex2_q5" value="C"> C. instrument</label>
+                    <label class="option-label"><input type="radio" name="ex2_q5" value="D"> D. device</label>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="alert('Tính năng Nộp Bài đang được phát triển!')">Nộp Bài</button>
+
+        </div>
+    </div>
+
+</body>
+</html>
